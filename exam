@@ -1,0 +1,37 @@
+import warnings
+
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+class Teacher(Person):
+    def teach(self):
+        print("Teacher is teaching")
+class Student(Person):
+    def study(self):
+        def decorator(func):
+            def wrapper():
+               print("******")
+               func()
+               print("******")
+            return wrapper
+
+        @decorator
+        def teacher_say():
+           print("Student is teaching")
+
+
+        teacher_say()
+    def signin_up_to_a_lesson(self):
+        try:
+            x = 10/0
+        except ZeroDivisionError:
+            print("Student failed to sign up")
+
+
+Mrs_Elbow = Teacher("Mrs_Elbow", 40)
+Mrs_Elbow.teach()
+Nick = Student("Nick", 13)
+Nick.study()
+warnings.warn("Student failed to sign up")
